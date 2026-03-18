@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
+  secret: process.env.NEXTAUTH_SECRET || "super_secret_fallback_string_123!!",
   session: {
     strategy: 'jwt',
   },
